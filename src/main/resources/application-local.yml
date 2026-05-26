@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:smartcart;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  flyway:
+    enabled: false
+  h2:
+    console:
+      enabled: true
+
+security:
+  jwt:
+    secret: "change-this-secret-key-change-this-secret-key"
+    expiration-minutes: 120
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,loggers
+
+logging:
+  level:
+    org.springframework.web: INFO
+    ru.student.smartcart: DEBUG

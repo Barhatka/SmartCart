@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCart</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <p class="eyebrow">Internet shop</p>
+        <h1>SmartCart</h1>
+    </div>
+    <div class="auth-panel">
+        <span id="userBadge" class="badge">Гость</span>
+        <button id="logoutButton" class="ghost hidden" type="button">Выйти</button>
+    </div>
+</header>
+
+<main class="layout">
+    <section class="shop">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Каталог</p>
+                <h2>Электроника</h2>
+            </div>
+            <select id="categoryFilter" aria-label="Фильтр по категории">
+                <option value="">Все категории</option>
+            </select>
+        </div>
+        <div id="products" class="product-grid"></div>
+    </section>
+
+    <aside class="side">
+        <section class="panel">
+            <div class="tabs">
+                <button id="loginTab" class="tab active" type="button">Вход</button>
+                <button id="registerTab" class="tab" type="button">Регистрация</button>
+            </div>
+
+            <form id="loginForm" class="form">
+                <label>
+                    Логин
+                    <input name="username" value="admin" autocomplete="username">
+                </label>
+                <label>
+                    Пароль
+                    <input name="password" value="admin123" type="password" autocomplete="current-password">
+                </label>
+                <button type="submit">Войти</button>
+            </form>
+
+            <form id="registerForm" class="form hidden">
+                <label>
+                    Логин
+                    <input name="username" autocomplete="username">
+                </label>
+                <label>
+                    Email
+                    <input name="email" type="email" autocomplete="email">
+                </label>
+                <label>
+                    Пароль
+                    <input name="password" type="password" autocomplete="new-password">
+                </label>
+                <label>
+                    Имя
+                    <input name="firstName" autocomplete="given-name">
+                </label>
+                <label>
+                    Фамилия
+                    <input name="lastName" autocomplete="family-name">
+                </label>
+                <label>
+                    Телефон
+                    <input name="phone" autocomplete="tel">
+                </label>
+                <button type="submit">Создать аккаунт</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="section-head tight">
+                <div>
+                    <p class="eyebrow">Корзина</p>
+                    <h2>Заказ</h2>
+                </div>
+                <span id="cartCount" class="badge">0</span>
+            </div>
+            <div id="cartItems" class="cart-list empty">Войдите, чтобы открыть корзину</div>
+            <label class="address">
+                Адрес доставки
+                <input id="deliveryAddress" value="Москва, ул. Пушкина, 10">
+            </label>
+            <button id="orderButton" type="button">Оформить заказ</button>
+            <p id="message" class="message"></p>
+        </section>
+    </aside>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
